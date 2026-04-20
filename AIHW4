@@ -1,0 +1,14 @@
+from openai import OpenAI
+client = OpenAI(api_key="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")
+def run_prompt(prompt):
+    response = client.responses.create(model="gpt-4.1-mini",input=prompt)
+    return response.output[0].content[0].text
+prompts = [
+    "Explain recursion in simple terms.",
+    "Explain recursion like I'm 5 years old.",
+    "Write a short story about a robot learning emotions."]
+for i, p in enumerate(prompts):
+    print(f"\n--- Prompt {i+1} ---")
+    print("Input:", p)
+    output = run_prompt(p)
+    print("Output:", output)
